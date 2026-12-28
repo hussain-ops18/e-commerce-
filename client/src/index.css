@@ -1,0 +1,358 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.015em;
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Concentric radial target rings seen in the Hero & Story sections of ui_references.mp4 */
+.hero-rings {
+  background-image:
+    repeating-radial-gradient(
+      circle at 50% 48%,
+      rgba(255, 255, 255, 0.06) 0px,
+      rgba(255, 255, 255, 0.06) 1px,
+      transparent 1px,
+      transparent 78px
+    );
+}
+
+/* Ruler tick-mark track for the horizontal product picker section */
+.ruler-ticks {
+  background-image: repeating-linear-gradient(
+    to right,
+    rgba(20, 18, 16, 0.28) 0px,
+    rgba(20, 18, 16, 0.28) 1px,
+    transparent 1px,
+    transparent 14px
+  );
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px) rotate(-5deg) rotateY(-6deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(-2deg) rotateY(8deg);
+  }
+}
+
+@keyframes spin3D {
+  0% {
+    transform: rotateY(0deg) rotateX(4deg) translateY(0px);
+  }
+  25% {
+    transform: rotateY(90deg) rotateX(2deg) translateY(-6px);
+  }
+  50% {
+    transform: rotateY(180deg) rotateX(-4deg) translateY(0px);
+  }
+  75% {
+    transform: rotateY(270deg) rotateX(-2deg) translateY(-6px);
+  }
+  100% {
+    transform: rotateY(360deg) rotateX(4deg) translateY(0px);
+  }
+}
+
+.animate-float-product {
+  animation: floatSlow 5.5s ease-in-out infinite;
+}
+
+.animate-spin-3d {
+  animation: spin3D 9s linear infinite;
+  backface-visibility: visible;
+}
+
+@keyframes sway25D {
+  0%, 100% {
+    transform: rotateY(-18deg) rotateX(4deg) translateY(0px);
+  }
+  50% {
+    transform: rotateY(18deg) rotateX(-3deg) translateY(-9px);
+  }
+}
+
+.animate-sway-25d {
+  animation: sway25D 5.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-product,
+  .animate-spin-3d,
+  .animate-sway-25d {
+    animation: none;
+  }
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .kv-invoice-print-sheet,
+  .kv-invoice-print-sheet * {
+    visibility: visible;
+  }
+  .kv-invoice-print-sheet {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100%;
+    box-shadow: none !important;
+  }
+}
+
+/* Scoped 2027 Dark Aurora Glassmorphism exclusively for /admin/* */
+.admin-aurora-shell {
+  background-color: #060913;
+  color: #f1f5f9;
+}
+
+.admin-aurora-shell ::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.admin-aurora-shell ::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.45);
+}
+
+.admin-aurora-shell ::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.25);
+  border-radius: 9999px;
+}
+
+@keyframes auroraShimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.admin-skeleton-shimmer {
+  background: linear-gradient(
+    110deg,
+    rgba(255, 255, 255, 0.03) 8%,
+    rgba(129, 140, 248, 0.1) 18%,
+    rgba(255, 255, 255, 0.03) 33%
+  );
+  background-size: 200% 100%;
+  animation: auroraShimmer 1.6s linear infinite;
+}
+
+.admin-aurora-settings .admin-section-card {
+  background: rgba(11, 16, 30, 0.78);
+  backdrop-filter: blur(20px);
+  border-color: rgba(255, 255, 255, 0.08);
+  color: #f1f5f9;
+}
+
+.admin-aurora-settings input:not([type="checkbox"]):not([type="radio"]):not([type="color"]):not([type="range"]),
+.admin-aurora-settings select,
+.admin-aurora-settings textarea {
+  background-color: #070b16 !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+  color: #f8fafc !important;
+}
+
+.admin-aurora-settings .bg-\[\#F5F0E8\],
+.admin-aurora-settings .bg-white {
+  background-color: rgba(255, 255, 255, 0.04) !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+  color: #e2e8f0 !important;
+}
+
+.admin-aurora-settings .text-black\/60,
+.admin-aurora-settings .text-black\/65,
+.admin-aurora-settings .text-black\/55 {
+  color: #94a3b8 !important;
+}
+
+.admin-aurora-settings .bg-\[\#141210\] .bg-\[\#F5F0E8\] {
+  background-color: #f5f0e8 !important;
+  color: #141210 !important;
+}
+
+/* --- Underwater Ocean Crystal Glass Auth Animations --- */
+@keyframes oceanGlassFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes oceanGlassEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(20px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes oceanBubbleRise {
+  0% {
+    transform: translateY(0) translateX(0) scale(0.75);
+    opacity: 0;
+  }
+  14% {
+    opacity: 0.7;
+  }
+  50% {
+    transform: translateY(-50vh) translateX(14px) scale(1);
+  }
+  88% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translateY(-108vh) translateX(-10px) scale(1.15);
+    opacity: 0;
+  }
+}
+
+@keyframes oceanCausticShimmer {
+  0%,
+  100% {
+    background-position: 0% 50%;
+    opacity: 0.32;
+  }
+  50% {
+    background-position: 100% 50%;
+    opacity: 0.48;
+  }
+}
+
+.ocean-glass-enter {
+  animation: oceanGlassEnter 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ocean-glass-float {
+  animation: oceanGlassFloat 6.5s ease-in-out infinite;
+}
+
+.ocean-bubble {
+  animation: oceanBubbleRise linear infinite;
+  box-shadow: inset -2px -2px 4px rgba(255, 255, 255, 0.55), 0 0 8px rgba(103, 232, 249, 0.35);
+}
+
+.ocean-caustic-sheen {
+  background: radial-gradient(
+      circle at 25% 18%,
+      rgba(165, 243, 252, 0.28) 0%,
+      transparent 42%
+    ),
+    radial-gradient(circle at 78% 24%, rgba(56, 189, 248, 0.22) 0%, transparent 45%);
+  background-size: 160% 160%;
+  animation: oceanCausticShimmer 12s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ocean-glass-float,
+  .ocean-glass-enter,
+  .ocean-bubble,
+  .ocean-caustic-sheen,
+  .nav-beam-sweep,
+  .nav-bag-pop,
+  .nav-drawer-enter,
+  .nav-item-stagger {
+    animation: none !important;
+  }
+}
+
+/* --- Split Floating Trio Pods Navbar Animations --- */
+@keyframes navBeamSweep {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.55;
+  }
+  50% {
+    transform: translateX(220%) skewX(-18deg);
+    opacity: 0.15;
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+@keyframes navBagPop {
+  0% {
+    transform: scale(1);
+  }
+  42% {
+    transform: scale(1.28);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes navDrawerReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes navItemStagger {
+  0% {
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.nav-beam-sweep {
+  animation: navBeamSweep 6.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.nav-bag-pop {
+  animation: navBagPop 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-drawer-enter {
+  animation: navDrawerReveal 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.nav-item-stagger {
+  animation: navItemStagger 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
